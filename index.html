@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista Gift Card - Data Entry</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="active">Data Entry</a>
+            <a href="admin.html">Admin Dashboard</a>
+        </nav>
+
+        <h1>Vista Gift Card Distribution</h1>
+        <p class="subtitle">Record Vista gift card distributions</p>
+
+        <div id="message" class="message"></div>
+
+        <h2>Current Inventory</h2>
+        <div id="inventory" class="inventory-grid">
+            <div class="loading">Loading inventory...</div>
+        </div>
+
+        <h2>Record Distribution</h2>
+        <form id="entryForm">
+            <div class="form-group">
+                <label for="recipientName">Recipient Name *</label>
+                <input type="text" id="recipientName" name="recipientName" required
+                       placeholder="Enter recipient's full name">
+            </div>
+
+            <div class="form-group">
+                <label for="recipientUid">Recipient UID *</label>
+                <input type="text" id="recipientUid" name="recipientUid" required
+                       placeholder="Enter unique identifier">
+            </div>
+
+            <div class="form-group">
+                <label>Gift Cards to Distribute *</label>
+                <div id="cardSelection" class="card-selection">
+                    <div class="loading">Loading card types...</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="distributedAt">Date *</label>
+                <input type="date" id="distributedAt" name="distributedAt" required>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes (optional)</label>
+                <textarea id="notes" name="notes" placeholder="Any additional notes..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Record Distribution</button>
+        </form>
+    </div>
+
+    <!-- Distribution History Modal -->
+    <div id="distributionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Distribution History</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody" class="modal-body">
+                <div class="loading">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/entry.js"></script>
+</body>
+</html>

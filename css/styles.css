@@ -1,0 +1,542 @@
+/* Gift Card Tracking System Styles */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #34495e;
+    margin: 20px 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    margin-bottom: 30px;
+}
+
+/* Navigation */
+nav {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+nav a {
+    color: #3498db;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav a.active {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+button:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background-color: #95a5a6;
+}
+
+button.secondary:hover {
+    background-color: #7f8c8d;
+}
+
+button.danger {
+    background-color: #e74c3c;
+}
+
+button.danger:hover {
+    background-color: #c0392b;
+}
+
+/* Messages */
+.message {
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Inventory Cards */
+.inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.inventory-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.inventory-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.inventory-card .count {
+    font-size: 32px;
+    font-weight: bold;
+    color: #3498db;
+}
+
+.inventory-card .details {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+.inventory-card.low .count {
+    color: #e74c3c;
+}
+
+.inventory-card.warning .count {
+    color: #f39c12;
+}
+
+.inventory-card .value {
+    font-size: 14px;
+    color: #27ae60;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.inventory-card.total {
+    background: #2c3e50;
+    color: white;
+    border: none;
+}
+
+.inventory-card.total h3 {
+    color: white;
+}
+
+.inventory-card.total .count {
+    color: #2ecc71;
+}
+
+.inventory-card.total .details,
+.inventory-card.total .value {
+    color: #bdc3c7;
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters select, .filters input {
+    width: auto;
+    min-width: 150px;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* Loading */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #7f8c8d;
+}
+
+/* Card Selection Grid */
+.card-selection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.card-select-item {
+    background: #f8f9fa;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.card-select-item.has-quantity {
+    border-color: #3498db;
+    background: #ebf5fb;
+}
+
+.card-select-item.unavailable {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.card-select-item h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: #2c3e50;
+}
+
+.card-select-item .available {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-bottom: 10px;
+}
+
+.card-select-item .available.low {
+    color: #e74c3c;
+}
+
+.card-select-item input[type="number"] {
+    width: 70px;
+    text-align: center;
+    padding: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Flex Funds Specific Styles */
+.flex-funds-section {
+    grid-column: 1 / -1;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+}
+
+.card-select-item.flex-fund {
+    grid-column: 1 / -1;
+    text-align: left;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.card-select-item.flex-fund h4 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.card-select-item.flex-fund .available {
+    color: rgba(255,255,255,0.9);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.card-select-item.flex-fund.has-quantity {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.flex-input-group {
+    margin-bottom: 12px;
+}
+
+.flex-input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: rgba(255,255,255,0.9);
+}
+
+.flex-input-group input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.amount-input {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.amount-input .dollar-sign {
+    padding: 10px 8px 10px 12px;
+    color: #666;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.amount-input input {
+    border: none;
+    width: 100% !important;
+    text-align: left !important;
+    padding-left: 0 !important;
+}
+
+.amount-input input:focus {
+    outline: none;
+}
+
+/* Flex Fund Inventory Card */
+.inventory-card.flex-fund-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+}
+
+.inventory-card.flex-fund-card h3 {
+    color: white;
+}
+
+.inventory-card.flex-fund-card .count {
+    color: #90EE90;
+}
+
+.inventory-card.flex-fund-card .details,
+.inventory-card.flex-fund-card .value {
+    color: rgba(255,255,255,0.85);
+}
+
+.inventory-card.flex-fund-card.warning .count {
+    color: #FFD700;
+}
+
+.inventory-card.flex-fund-card.low .count {
+    color: #FF6B6B;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #7f8c8d;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #2c3e50;
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-body table {
+    margin-top: 0;
+}
+
+.modal-body .no-records {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 30px;
+}
+
+/* Clickable inventory cards */
+.inventory-card.clickable {
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.inventory-card.clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters select, .filters input {
+        width: 100%;
+    }
+
+    th, td {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+}
