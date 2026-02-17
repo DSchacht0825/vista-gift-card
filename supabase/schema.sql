@@ -26,13 +26,9 @@ CREATE TABLE distributions (
 CREATE INDEX idx_distributions_card_type ON distributions(card_type_id);
 CREATE INDEX idx_distributions_date ON distributions(distributed_at);
 
--- Insert initial inventory with values
-INSERT INTO card_types (name, initial_count, card_value) VALUES
-    ('MTS Day Pass', 100, 7.00),
-    ('7-Eleven', 7, 15.00),
-    ('Grocery Outlet', 15, 30.00),
-    ('Shell', 21, 25.00),
-    ('Wendy''s', 40, 15.00);
+-- No initial inventory - start with 0 cards
+-- Add card types as needed using:
+-- INSERT INTO card_types (name, initial_count, card_value) VALUES ('Card Name', 0, 0.00);
 
 -- Create a view for inventory summary with dollar values
 CREATE VIEW inventory_summary AS

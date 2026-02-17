@@ -11,12 +11,7 @@ A simple static site to track Vista gift card distributions.
 
 ## Initial Inventory
 
-| Card Type | Count |
-|-----------|-------|
-| Pronto | 100 |
-| 7-Eleven | 7 |
-| Grocery Outlet | 15 |
-| Wendy's | 40 |
+Starting with 0 cards. Add card types as needed via the database.
 
 ## Setup Instructions
 
